@@ -1,4 +1,4 @@
-package org.example.mudanzas_traslados_cordillera;
+package controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
