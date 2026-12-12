@@ -111,7 +111,4 @@ public abstract class ServicioTraslado  {
         this.distanciakm = distanciakm;
     }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
 }
