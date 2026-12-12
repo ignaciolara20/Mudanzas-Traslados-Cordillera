@@ -5,7 +5,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 
-public class HelloController {
+public class MainController {
     @FXML
     private Label welcomeText;
 
@@ -26,7 +26,7 @@ public class HelloController {
 
 
     public void initialize() {
-        cbServicio.getItems().addAll("Mudanza", "Traslado", "Flete");
+        cbServicio.getItems().addAll("Mudanza", "Objeto especial", "Flete");
         cbAyudantes.getItems().addAll("1", "2", "3");
     }
 }
