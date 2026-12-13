@@ -1,6 +1,6 @@
 package model;
 
-public class Cliente {
+public class    Cliente {
     private final String rut;
     private String nombreCompleto;
     private String numeroTelefonico;
