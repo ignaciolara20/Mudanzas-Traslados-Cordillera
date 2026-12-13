@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class servicioDAO {
+public class ServicioDao {
 
     public String generarId(int idTipo) throws SQLException{
         String codigo = switch (idTipo){

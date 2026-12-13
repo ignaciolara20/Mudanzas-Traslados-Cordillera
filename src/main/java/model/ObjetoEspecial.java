@@ -37,7 +37,7 @@ private void validarDatos(String tipoObjeto, int pisosEscalera){
                 throw new IllegalArgumentException("El tipo de objeto no es valida, debe ingresar piano, caja fuerte u obra de arte");
         }
         if (pisosEscalera < 0  || pisosEscalera > 10) {
-            throw new IllegalArgumentException("La cantidad de pisos ingresada es invalida, debe ingresar una cantidad igual o mayor a 0 y menor a 10");
+            throw new IllegalArgumentException("La cantidad de pisos ingresada es invalida, debe ingresar una cantidad entre 0 y 10");
         }
 }
 

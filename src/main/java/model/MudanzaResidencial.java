@@ -4,20 +4,20 @@ import java.time.LocalDate;
 
 public class MudanzaResidencial extends ServicioTraslado implements Asegurable {
     private int ambientes;
-    private boolean incluyeEmbalaje;
+    private boolean embalaje;
 
     public MudanzaResidencial(String idServicio, Cliente cliente, LocalDate fecha, String comunaOrigen, String comunaDestino, int distanciakm, int ambientes, boolean incluyeEmbalaje) {
         super(idServicio, cliente, fecha, comunaOrigen, comunaDestino, distanciakm);
         validarambientes(ambientes);
         this.ambientes = ambientes;
-        this.incluyeEmbalaje = incluyeEmbalaje;
+        this.embalaje = embalaje;
     }
 
     public MudanzaResidencial(String idServicio, Cliente cliente, LocalDate fecha, String comunaOrigen, String comunaDestino, int distanciakm, String estado, int ambientes, boolean incluyeEmbalaje) {
         super(idServicio, cliente, fecha, comunaOrigen, comunaDestino, distanciakm, estado);
         validarambientes(ambientes);
         this.ambientes = ambientes;
-        this.incluyeEmbalaje = incluyeEmbalaje;
+        this.embalaje = embalaje;
     }
 
     private void validarambientes(int ambientes) {
@@ -36,17 +36,17 @@ public class MudanzaResidencial extends ServicioTraslado implements Asegurable {
     }
 
     public boolean isIncluyeEmbalaje() {
-        return incluyeEmbalaje;
+        return embalaje;
     }
 
     public void setIncluyeEmbalaje(boolean incluyeEmbalaje) {
-        this.incluyeEmbalaje = incluyeEmbalaje;
+        this.embalaje = incluyeEmbalaje;
     }
     @Override
     public int calcularCostoTotal() {
         int costoBase = 120000;
         int costoambientes = ambientes * 70000;
-        int costoEmbalaje = incluyeEmbalaje ? (ambientes * 25000) : 0;
+        int costoEmbalaje = embalaje ? (ambientes * 25000) : 0;
         return costoBase + costoambientes + costoEmbalaje + calcularCostokm();
     }
 
