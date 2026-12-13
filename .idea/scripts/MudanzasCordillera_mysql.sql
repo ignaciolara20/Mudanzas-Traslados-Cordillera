@@ -8,7 +8,7 @@ CREATE TABLE tipo_servicio (
 );
 
 CREATE TABLE cliente(
-    rut VARCHAR(12) PRIMARY KEY
+    rut VARCHAR(12) PRIMARY KEY,
     nombre_completo VARCHAR(80) NOT NULL,
     numero_telefonico VARCHAR(9) NOT NULL
 );
@@ -24,7 +24,7 @@ CREATE TABLE Servicio(
     ambientes INT NULL CHECK (ambientes BETWEEN 1 AND 6),
     peso_kg  INT NULL CHECK (peso_kg BETWEEN 1 AND 1500),
     cantidad_ayudantes INT NULL CHECK (cantidad_ayudantes BETWEEN 0 AND 3),
-    tipo_objeto VARCHAR(20) NULL CHECK (tipo_objeto IN ('Piano', 'Caja fuerte', 'Obra de arte')),
+    tipo_objeto VARCHAR(20) NULL CHECK (tipo_objeto IN ('piano', 'caja fuerte', 'obra de arte')),
     pisos_escalera INT NULL CHECK (pisos_escalera BETWEEN 0 AND 10),
     costo_total INT NOT NULL,
     monto_asegurado INT NOT NULL DEFAULT 0,
