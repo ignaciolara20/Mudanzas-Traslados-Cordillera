@@ -16,8 +16,8 @@ public abstract class ServicioTraslado  {
     }
 
     public ServicioTraslado(String idServicio, Cliente cliente, LocalDate fecha, String comunaOrigen, String comunaDestino, int distanciakm, String estado) {
-        if (idServicio == null || idServicio.isEmpty()) {
-            throw new IllegalArgumentException("El ID del servicio no puede ser nulo o vacío.");
+        if (idServicio == null || !idServicio.trim().matches("TC-(MU|FL|OE)\\d{4}")) {
+            throw new IllegalArgumentException("El ID del servicio debe ser (MU, FL,  OE).");
         }
         if (cliente == null) {
             throw new IllegalArgumentException("El cliente no puede ser nulo.");
@@ -40,7 +40,7 @@ public abstract class ServicioTraslado  {
         this.comunaOrigen = comunaOrigen.trim();
         this.comunaDestino = comunaDestino.trim();
         this.distanciakm = distanciakm;
-        this.estado = "Agendado";
+        this.estado = (estado != null && !estado.trim().isEmpty()) ? estado.trim() : "Agendado";
     }
 
     protected int calcularCostokm(){
@@ -61,6 +61,8 @@ public abstract class ServicioTraslado  {
             case "Entregado":
                 this.estado = "Cerrado";
                 return true;
+                case "Cerrado":
+                return false;
             default:
                 throw new IllegalStateException("Estado desconocido: " + this.estado);
         }
