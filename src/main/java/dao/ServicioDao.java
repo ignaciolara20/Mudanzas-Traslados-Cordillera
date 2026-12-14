@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ServicioDao {
+public class ServicioDao implements InterfazServicioDao{
 
     public String generarId(int idTipo) throws SQLException{
         String codigo = switch (idTipo){
@@ -30,6 +30,20 @@ public class ServicioDao {
                 return String.format("%s%04d", codigo, siguiente);
             }
         }
+    }
+
+    public int contarServiciosPorCliente(String rutCliente) throws SQLException {
+        String sql = "SELECT COUNT(*) AS total FROM Servicio WHERE rut_cliente = ?";
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, rutCliente);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("total");
+                }
+            }
+        }
+        return 0;
     }
 
     public void guardar(ServicioTraslado servicio) throws SQLException{
@@ -83,6 +97,15 @@ public class ServicioDao {
             ps.executeUpdate();
         }
 
+    }
+
+    public boolean eliminar(String idServicio) throws SQLException {
+        String sql = "DELETE FROM Servicio WHERE id_servicio = ?";
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, idServicio);
+            return ps.executeUpdate() > 0;
+        }
     }
 
     public List<ServicioTraslado> listartodos() throws SQLException{

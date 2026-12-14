@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClienteDao {
+public class ClienteDao implements InterfazClienteDao {
     public void guardar(Cliente cliente) throws SQLException {
         String sql = "INSERT INTO cliente (rut, nombre_completo, numero_telefonico) VALUES (?, ?, ?)";
         try (Connection conn = ConexionBD.getConnection();

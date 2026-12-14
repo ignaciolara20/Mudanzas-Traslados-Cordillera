@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="650.0" prefWidth="460.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.NuevoServicioController">
+
+    <Label layoutX="20.0" layoutY="15.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1F3A52;" text="Registrar Nuevo Servicio de Traslado" />
+    <Separator layoutX="20.0" layoutY="45.0" prefWidth="420.0" />
+
+    <Label layoutX="20.0" layoutY="55.0" style="-fx-font-weight: bold;" text="1.- Datos del Cliente" />
+    <TextField fx:id="txtRut" layoutX="81.0" layoutY="79.0" prefHeight="26.0" prefWidth="255.0" />
+    <Button fx:id="btnBuscarCliente" layoutX="340.0" layoutY="80.0" onAction="#buscarCliente" prefHeight="26.0" prefWidth="90.0" text="Buscar RUT" />
+    <TextField fx:id="txtNombre" layoutX="81.0" layoutY="116.0" prefHeight="26.0" prefWidth="255.0" />
+    <TextField fx:id="txtTelefono" layoutX="81.0" layoutY="155.0" prefHeight="26.0" prefWidth="255.0" />
+
+    <Separator layoutX="20.0" layoutY="190.0" prefWidth="420.0" />
+
+    <Label layoutX="20.0" layoutY="200.0" style="-fx-font-weight: bold;" text="2. Detalle del Servicio" />
+    <ComboBox fx:id="cmbTipoServicio" layoutX="209.0" layoutY="224.0" onAction="#cambiarTipoServicio" prefHeight="26.0" prefWidth="170.0" />
+    <DatePicker fx:id="dpFecha" layoutX="142.0" layoutY="260.0" prefHeight="26.0" prefWidth="298.0" />
+    <TextField fx:id="txtOrigen" layoutX="159.0" layoutY="298.0" prefWidth="205.0" />
+    <TextField fx:id="txtDestino" layoutX="159.0" layoutY="336.0" prefWidth="205.0" />
+    <TextField fx:id="txtDistancia" layoutX="152.0" layoutY="524.0" prefHeight="26.0" prefWidth="278.0" />
+
+    <VBox fx:id="boxMudanza" layoutX="20.0" layoutY="370.0" managed="false" prefWidth="420.0" spacing="8.0" visible="false">
+      <Label text="Cantidad de ambientes:" />
+        <TextField fx:id="txtAmbientes" />
+        <CheckBox fx:id="chkEmbalaje" text="Incluye servicio de embalaje" />
+    </VBox>
+
+    <VBox fx:id="boxObjetoEspecial" layoutX="20.0" layoutY="370.0" managed="false" prefWidth="420.0" spacing="8.0" visible="false">
+        <ComboBox fx:id="cmbTipoObjeto" prefWidth="420.0" promptText="Tipo de objeto" />
+      <Label text="Pisos por escalera:" />
+        <TextField fx:id="txtPisos" />
+    </VBox>
+
+    <VBox fx:id="boxFlete" layoutX="20.0" layoutY="370.0" managed="false" prefWidth="420.0" spacing="8.0" visible="false">
+      <Label text="Peso total en kg:" />
+        <TextField fx:id="txtPeso" />
+      <Label text="Cantidad de ayudantes:" />
+        <TextField fx:id="txtAyudantes" />
+    </VBox>
+
+    <Separator layoutX="16.0" layoutY="567.0" prefWidth="420.0" />
+
+    <Button fx:id="btnCancelar" layoutX="226.0" layoutY="586.0" onAction="#cancelar" prefWidth="90.0" text="Cancelar" />
+    <Button fx:id="btnGuardar" layoutX="330.0" layoutY="586.0" onAction="#guardarServicio" prefWidth="110.0" style="-fx-background-color: #D96B27; -fx-text-fill: white; -fx-font-weight: bold;" text="Guardar Servicio" />
+   <Label layoutX="28.0" layoutY="84.0" text="Rut:" />
+   <Label layoutX="24.0" layoutY="121.0" text="Nombre:" />
+   <Label layoutX="24.0" layoutY="160.0" text="Numero" />
+   <Label layoutX="33.0" layoutY="228.0" text="Seleccione tipo de servicio:" />
+   <Label layoutX="33.0" layoutY="264.0" text="Fecha del servicio:" />
+   <Label layoutX="30.0" layoutY="302.0" text="Comuna de origen:" />
+   <Label layoutX="38.0" layoutY="340.0" text="Comuna de destino:" />
+   <Label layoutX="37.0" layoutY="528.0" text="Distancia (km): " />
+    <Label fx:id="lblMensaje" layoutX="20.0" layoutY="445.0" prefWidth="420.0" style="-fx-text-fill: #B03A2E; -fx-font-weight: bold;" text="" wrapText="true" />
+</AnchorPane>

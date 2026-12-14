@@ -4,52 +4,36 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="541.0" prefWidth="1144.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
-   <children>
-      <Label layoutX="14.0" layoutY="14.0" prefHeight="25.0" prefWidth="299.0" text="MUDANZAS TRASLADOS CORDILLERA">
-         <font>
-            <Font name="System Bold" size="16.0" />
-         </font>
-      </Label>
-      <Label layoutX="29.0" layoutY="47.0" prefHeight="21.0" prefWidth="58.0" text="Cliente">
-         <font>
-            <Font size="15.0" />
-         </font>
-      </Label>
-      <Label layoutX="25.0" layoutY="77.0" text="Nombre completo" />
-      <Label layoutX="24.0" layoutY="114.0" text="Rut" />
-      <Label layoutX="24.0" layoutY="155.0" text="Numero telefonico" />
-      <Label layoutX="128.0" layoutY="155.0" text="+56" />
-      <Label layoutX="23.0" layoutY="194.0" text="Fecha" />
-      <Label layoutX="24.0" layoutY="238.0" text="Comuna de origen" />
-      <Label layoutX="23.0" layoutY="283.0" text="Comuna de destino" />
-      <Label layoutX="23.0" layoutY="321.0" text="Distancia en km" />
-      <Label layoutX="17.0" layoutY="359.0" text="Tipo de servicio" />
-      <TableView fx:id="table" layoutX="360.0" layoutY="43.0" prefHeight="382.0" prefWidth="749.0">
+<AnchorPane prefHeight="560.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+
+    <Label layoutX="20.0" layoutY="15.0" text="Mudanzas y Traslados Cordillera">
+      <font>
+         <Font size="14.0" />
+      </font></Label>
+    <Button fx:id="btnNuevoServicio" layoutX="625.0" layoutY="55.0" onAction="#abrirVentanaNuevoServicio" text="Nuevo Servicio" />
+
+    <TextField fx:id="txtBuscar" layoutX="109.0" layoutY="54.0" prefWidth="250.0" />
+    <ComboBox fx:id="cmbFiltroEstado" layoutX="384.0" layoutY="54.0" prefWidth="150.0" />
+    <Button fx:id="btnAvanzarEstado" layoutX="653.0" layoutY="511.0" onAction="#avanzarEstado" text="Avanzar Estado" />
+    <Button fx:id="btnEliminar" layoutX="742.0" layoutY="54.0" onAction="#eliminarServicio" prefHeight="26.0" prefWidth="124.0" text="Eliminar registro" />
+    <TableView fx:id="tablaServicios" layoutX="30.0" layoutY="91.0" prefHeight="406.0" prefWidth="882.0">
         <columns>
-          <TableColumn fx:id="colId" prefWidth="66.0" text="ID" />
-          <TableColumn fx:id="colServicio" prefWidth="87.20004272460938" text="Servicio" />
-            <TableColumn fx:id="colNombre" prefWidth="103.20001220703125" text="Nombre" />
-            <TableColumn fx:id="colRut" prefWidth="68.0" text="Rut" />
-            <TableColumn fx:id="colDetalles" prefWidth="52.20001220703125" text="Detalles" />
-            <TableColumn fx:id="colComuna" prefWidth="117.199951171875" text="Comunas" />
-            <TableColumn fx:id="colEstado" prefWidth="74.0" text="Estado" />
-            <TableColumn fx:id="colValor" prefWidth="69.0" text="Valor" />
-            <TableColumn prefWidth="110.60003662109375" text="Monto asegurado" />
+            <TableColumn fx:id="colId" prefWidth="88.00000190734863" text="ID" />
+            <TableColumn fx:id="colRut" prefWidth="78.59998321533203" text="RUT" />
+            <TableColumn fx:id="colCliente" prefWidth="116.60000610351562" text="Cliente" />
+            <TableColumn fx:id="colTipo" prefWidth="82.0" text="Tipo" />
+            <TableColumn fx:id="colFecha" prefWidth="84.39999389648438" text="Fecha" />
+            <TableColumn fx:id="colRuta" prefWidth="142.80001831054688" text="Origen - Destino" />
+            <TableColumn fx:id="colCosto" prefWidth="62.0" text="Costo" />
+            <TableColumn fx:id="colAsegurado" prefWidth="88.20001220703125" text="Asegurado" />
+            <TableColumn fx:id="colEstado" prefWidth="189.39996337890625" text="Estado" />
         </columns>
-      </TableView>
-      <CheckBox fx:id="chkEmbalaje" layoutX="24.0" layoutY="390.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="83.0" text="Embalaje" />
-      <CheckBox fx:id="chkAyudantes" layoutX="24.0" layoutY="417.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="83.0" text="Ayudantes" />
-      <TextField fx:id="txtNombre" layoutX="153.0" layoutY="73.0" prefHeight="25.0" prefWidth="192.0" />
-      <TextField fx:id="txtRut" layoutX="153.0" layoutY="110.0" prefHeight="25.0" prefWidth="192.0" />
-      <TextField fx:id="txtNumero" layoutX="153.0" layoutY="151.0" prefHeight="25.0" prefWidth="192.0" />
-      <DatePicker fx:id="date" layoutX="153.0" layoutY="190.0" />
-      <TextField fx:id="txtComunaO" layoutX="153.0" layoutY="234.0" prefHeight="25.0" prefWidth="192.0" />
-      <TextField fx:id="txtComunaD" layoutX="153.0" layoutY="279.0" prefHeight="25.0" prefWidth="192.0" />
-      <TextField fx:id="txtDistancia" layoutX="153.0" layoutY="317.0" prefHeight="25.0" prefWidth="192.0" />
-      <Button fx:id="btnRegistrar" layoutX="28.0" layoutY="455.0" mnemonicParsing="false" text="Registrar" />
-      <Button fx:id="btnCancelar" layoutX="110.0" layoutY="455.0" mnemonicParsing="false" text="Cancelar" />
-      <ComboBox fx:id="cbServicio" layoutX="153.0" layoutY="355.0" prefWidth="150.0" />
-      <ComboBox fx:id="cbAyudantes" layoutX="153.0" layoutY="413.0" prefWidth="150.0" />
-   </children>
+    </TableView>
+
+    <Label fx:id="lblCantidad" layoutX="20.0" layoutY="515.0" text="Servicios: 0" />
+    <Label fx:id="lblTotalIngresos" layoutX="220.0" layoutY="515.0" text="Total Ingresos: $0" />
+    <Label fx:id="lblTotalAsegurado" layoutX="460.0" layoutY="515.0" text="Total Asegurado: $0" />
+   <Label layoutX="50.0" layoutY="59.0" text="Buscador:" />
+    <Label fx:id="lblMensaje" text="" layoutX="20.0" layoutY="545.0" prefWidth="760.0"
+           style="-fx-text-fill: #1F3A52; -fx-font-weight: bold;" />
 </AnchorPane>
