@@ -1,0 +1,71 @@
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #EBF5FB;
+}
+.button {
+    -fx-background-color: #3498DB;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #2980B9;
+}
+#btnEliminar {
+    -fx-background-color: #E74C3C;
+}
+
+#btnEliminar:hover {
+    -fx-background-color: #C0392B;
+}
+#btnCancelar {
+    -fx-background-color: #7F8C8D;
+}
+
+.table-view {
+    -fx-border-color: #AED6F1;
+    -fx-border-radius: 4;
+    -fx-background-color: white;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #5DADE2;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+#lblMensaje {
+    -fx-text-fill: #C0392B;
+    -fx-font-weight: bold;
+}
+
+#lblCantidad, #lblTotalIngresos, #lblTotalAsegurado {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B4F72;
+}
+.table-view {
+    -fx-border-color: #AED6F1;
+    -fx-border-radius: 4;
+    -fx-background-color: white;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #AED6F1;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.table-cell {
+    -fx-text-fill: black;
+}
